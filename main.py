@@ -1,10 +1,11 @@
-import os
+from os import getenv, makedirs
+from os.path import join as joinpath
 
-OUTPUT_DIR = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-LINE = "I told my boss I work best under pressure, so he replaced my chair with a countdown timer."
+JOKE = "I told my boss I work best under pressure, so he replaced my chair with a countdown timer."
+TARGET = getenv("MAKEFUN_OUTPUT_DIR", "/output")
 
-os.makedirs(OUTPUT_DIR, exist_ok=True)
-with open(os.path.join(OUTPUT_DIR, "entry.txt"), "w", encoding="utf-8") as f:
-    f.write(LINE + "\n")
-
-print(LINE, flush=True)
+makedirs(TARGET, exist_ok=True)
+handle = open(joinpath(TARGET, "entry.txt"), "w", encoding="utf-8")
+handle.write(JOKE + "\n")
+handle.close()
+print(JOKE)
